@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.Language.Name }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := .Title }}
+  {{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+  {{ $description := .Description | default site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  {{ if .Draft }}
+    <meta name="robots" content="noindex">
+  {{ else if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:type" content="{{ if and .IsPage (eq .Section "writing") }}article{{ else }}website{{ end }}">
+  {{ end }}
+  {{ with (site.GetPage "/writing").OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" title="Writing RSS feed" href="{{ .RelPermalink }}">
+  {{ end }}
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav aria-label="Main navigation">
+        {{ range slice "/writing" "/projects" "/about" }}
+          {{ with site.GetPage . }}
+            {{ $current := eq $.Path .Path }}
+            {{ $inSection := and (eq .Section "writing") (eq $.Section "writing") }}
+            <a href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ else if $inSection }} aria-current="location"{{ end }}>{{ .LinkTitle }}</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="frame" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="frame site-footer">
+    <span>{{ site.Title }}</span>
+    {{ with (site.GetPage "/writing").OutputFormats.Get "rss" }}
+      <a href="{{ .RelPermalink }}">RSS</a>
+    {{ end }}
+  </footer>
+</body>
+</html>

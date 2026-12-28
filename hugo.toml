@@ -1,0 +1,26 @@
+baseURL = 'https://skandml.github.io/'
+defaultContentLanguage = 'en'
+title = 'Sathya Krishnan Suresh'
+timeZone = 'Asia/Singapore'
+
+[params]
+  description = 'Sathya Krishnan Suresh, AI engineer in Singapore. Projects and writing on LLM inference, GPU programming, numerical computing, and ML systems.'
+
+[taxonomies]
+  tag = 'tags'
+  format = 'formats'
+
+[outputs]
+  home = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+
+[markup.highlight]
+  style = 'github'
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+  inline = [['\(', '\)']]
+  block = [['\[', '\]'], ['$$', '$$']]

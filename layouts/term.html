@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ partial "archive.html" . }}
+  <p class="back"><a href="{{ relref . "/writing" }}">All writing</a></p>
+{{ end }}

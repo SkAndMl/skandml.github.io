@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <div class="intro">
+    <h1>{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+    <ul role="list" class="inline-links" aria-label="Professional profiles">
+      {{ range hugo.Data.profiles.links }}
+        <li><a rel="me" href="{{ .url }}">{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ with site.GetPage "/writing" }}
+    <section aria-labelledby="recent">
+      <div class="section-heading">
+        <h2 id="recent">Recent writing</h2>
+        <a href="{{ .RelPermalink }}">All writing <span aria-hidden="true">→</span></a>
+      </div>
+      {{ partial "entries.html" (first 3 .RegularPages.ByDate.Reverse) }}
+    </section>
+  {{ end }}
+  {{ with site.GetPage "/projects" }}
+    <section aria-labelledby="selected">
+      <div class="section-heading">
+        <h2 id="selected">Selected projects</h2>
+        <a href="{{ .RelPermalink }}">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      {{ partial "projects.html" (where hugo.Data.projects.items "featured" true) }}
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,6 @@
+  {{ range .RegularPages.GroupByDate "2006" "desc" }}
+    <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+      <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+      {{ partial "entries.html" .Pages.ByDate.Reverse }}
+    </section>
+  {{ end }}

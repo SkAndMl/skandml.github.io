@@ -1,0 +1,8 @@
+<ul class="projects" role="list">
+  {{ range . }}
+    <li>
+      <a href="{{ .url }}"><code>{{ .name }}</code> <span aria-hidden="true">↗</span></a>
+      <p>{{ .description }}</p>
+    </li>
+  {{ end }}
+</ul>

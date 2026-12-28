@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "writing" }}
+      <p class="article-meta">{{ partial "date.html" . }}{{ range .GetTerms "formats" }} <span aria-hidden="true">·</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ with .GetTerms "tags" }}
+      <ul role="list" class="inline-links article-tags" aria-label="Article tags">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+    {{ end }}
+    {{ if eq .Section "writing" }}<p class="back"><a href="{{ relref . "/writing" }}">All writing</a></p>{{ end }}
+  </article>
+{{ end }}

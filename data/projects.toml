@@ -1,0 +1,57 @@
+[[items]]
+name = 'llm.rs'
+url = 'https://github.com/SkAndMl/llm.rs'
+description = 'A Rust CPU inference engine for GPT-2 Small and Large, with Python bindings.'
+featured = true
+
+[[items]]
+name = 'nvfp4'
+url = 'https://github.com/SkAndMl/nvfp4'
+description = 'An NVFP4 quantization reference in Python, with a PyTorch implementation and GPT-2 checkpoint tooling.'
+featured = true
+
+[[items]]
+name = 'lmdec'
+url = 'https://github.com/SkAndMl/lmdec'
+description = 'A Python library for exploring language-model decoding algorithms, with a CLI for estimating model size and inference memory.'
+featured = true
+
+[[items]]
+name = 'inferlib'
+url = 'https://github.com/SkAndMl/inferlib'
+description = 'A CPU-first LLM inference engine with paged KV caching, continuous batching, and an OpenAI-compatible API.'
+
+[[items]]
+name = 'intelif'
+url = 'https://github.com/SkAndMl/intelif'
+description = 'A Qwen3-4B decision model that scores caller-supplied choices in a single forward pass.'
+
+[[items]]
+name = 'captiongpt'
+url = 'https://github.com/SkAndMl/captiongpt'
+description = 'An image captioning model built with a Vision Transformer encoder and a GPT decoder.'
+
+[[items]]
+name = 'moonlight-moe'
+url = 'https://github.com/SkAndMl/moonlight-moe'
+description = 'A small mixture-of-experts language model with code and checkpoints for pretraining, instruction tuning, and chat tuning.'
+
+[[items]]
+name = 'gpt-variations'
+url = 'https://github.com/SkAndMl/gpt-variations'
+description = 'Research code for comparing ParallelGPT, LinearGPT, and ConvGPT with a conventional decoder-only Transformer.'
+
+[[items]]
+name = 'bpe'
+url = 'https://github.com/SkAndMl/bpe'
+description = 'Byte pair encoding implementations in Python and Rust, with an experiment on vocabulary size.'
+
+[[items]]
+name = 'Low-key-ML'
+url = 'https://github.com/SkAndMl/Low-key-ML'
+description = 'Python implementations and notebooks for machine learning algorithms, including speculative decoding.'
+
+[[items]]
+name = 'repofox'
+url = 'https://github.com/SkAndMl/repofox'
+description = 'A Go command-line tool for local code search with trigram indexing and Tree-sitter symbol lookup.'

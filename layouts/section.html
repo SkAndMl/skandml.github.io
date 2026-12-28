@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <nav class="writing-nav" aria-label="Browse writing">
+    <ul role="list" class="inline-links">
+      {{ range slice "/formats/engineering-notes" "/formats/deep-dives" "/tags" }}
+        {{ with site.GetPage . }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </nav>
+  {{ partial "archive.html" . }}
+{{ end }}

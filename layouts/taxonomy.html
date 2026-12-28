@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <ul class="topic-list">
+    {{ range .Data.Terms.Alphabetical }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="muted">({{ .Count }})</span></li>
+    {{ end }}
+  </ul>
+  <p class="back"><a href="{{ relref . "/writing" }}">All writing</a></p>
+{{ end }}
